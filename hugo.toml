@@ -6,7 +6,8 @@ title = "点と接線。"
 theme = "tangentline"
 copyright = "©2011 辻谷陸王"
 enableRobotsTXT = true
-summaryLength = 200
+# 一覧の抜粋の長さ。article-summary.html の $limit と同値に保つ。
+summaryLength = 100
 capitalizeListTitles = false
 pluralizeListTitles = false
 
