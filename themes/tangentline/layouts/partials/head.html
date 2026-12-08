@@ -19,6 +19,12 @@
 {{ if ne .Kind "404" }}
 {{ template "_internal/opengraph.html" . }}
 <meta name="twitter:card" content="summary_large_image">
+{{/* 共有されたときに著者として表示される識別子。rel="me" を付けたリンクから
+     組み立てるので、アカウントの出どころは hugo.toml の1箇所で済む */}}
+{{- range first 1 (where site.Params.footer.links "me" true) }}
+{{- $u := urls.Parse .url }}
+<meta name="fediverse:creator" content="{{ strings.TrimPrefix "/" $u.Path }}@{{ $u.Host }}">
+{{- end }}
 {{- with or .Title site.Title site.Params.title | plainify }}
 <meta name="twitter:title" content="{{ . }}">
 {{- end }}
