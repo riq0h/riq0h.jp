@@ -1,0 +1,6 @@
+{{- $ext := path.Ext (urls.Parse .Destination).Path | lower -}}
+{{- if in (slice ".mp4" ".webm") $ext -}}
+<video src="{{ .Destination | safeURL }}"{{ with .PlainText }} aria-label="{{ . }}"{{ end }} muted playsinline controls></video>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}
